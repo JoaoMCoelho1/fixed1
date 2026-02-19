@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Dono {
+  id       Int      @id @default(autoincrement())
+  nome     String
+  email    String   @unique
+  telefone String?
+  animais  Animal[]
+}
+
+
+model Animal {
+  id       Int    @id @default(autoincrement())
+  nome     String
+  especie  String
+  donoId   Int
+  dono     Dono   @relation(fields: [donoId], references: [id])
+}
+
