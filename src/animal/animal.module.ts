@@ -10,3 +10,4 @@ import { PrismaModule } from '../prisma/prisma.module';
   providers: [AnimalService]
 })
 export class AnimalModule {}
+
